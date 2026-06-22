@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Principal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="bg-slate-50 p-8">
+
+    <div class="max-w-7xl mx-auto">
+        <h1 class="text-3xl font-extrabold text-blue-900 mb-8">Dashboard Principal</h1>
+
+        <div class="grid grid-cols-4 gap-6 mb-8">
+            <div class="bg-white p-6 rounded-2xl border-l-4 border-blue-600 shadow-lg">
+                <p class="text-blue-600 text-sm font-semibold">Nuevos Suscriptores</p>
+                <h3 class="text-3xl font-bold text-blue-950 mt-1">12,185</h3>
+                <p class="text-xs text-slate-400 mt-2">Incremento de 1,582 este mes</p>
+            </div>
+            <div class="bg-white p-6 rounded-2xl border-l-4 border-blue-600 shadow-lg">
+                <p class="text-blue-600 text-sm font-semibold">Valor Total Ventas</p>
+                <h3 class="text-3xl font-bold text-blue-950 mt-1">$38,420</h3>
+                <p class="text-xs text-slate-400 mt-2">$3,490 más que el mes pasado</p>
+            </div>
+            <div class="bg-white p-6 rounded-2xl border-l-4 border-blue-600 shadow-lg">
+                <p class="text-blue-600 text-sm font-semibold">Interacciones Totales</p>
+                <h3 class="text-3xl font-bold text-blue-950 mt-1">25,310</h3>
+                <p class="text-xs text-slate-400 mt-2">Aumento de 3,850 hoy</p>
+            </div>
+            <div class="bg-white p-6 rounded-2xl border-l-4 border-blue-600 shadow-lg">
+                <p class="text-blue-600 text-sm font-semibold">Promedio de Sesión</p>
+                <h3 class="text-3xl font-bold text-blue-950 mt-1">4m 58s</h3>
+                <p class="text-xs text-slate-400 mt-2">12s más que el promedio</p>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-8">
+            <div class="bg-white p-6 rounded-2xl shadow-lg h-80">
+                <canvas id="lineChart"></canvas>
+            </div>
+            <div class="bg-white p-6 rounded-2xl shadow-lg h-80">
+                <canvas id="barChart"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const lineCtx = document.getElementById('lineChart').getContext('2d');
+        new Chart(lineCtx, {
+            type: 'line',
+            data: {
+                labels: ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'],
+                datasets: [{
+                    label: 'Usuarios 2024',
+                    data: [5600, 6200, 7000, 7200, 8000, 9500, 9800, 10500, 11500, 10500, 10800, 11200],
+                    borderColor: '#2563eb',
+                    backgroundColor: 'rgba(37, 99, 235, 0.2)',
+                    fill: true,
+                    tension: 0.4
+                }]
+            },
+            options: { responsive: true, maintainAspectRatio: false }
+        });
+
+        const barCtx = document.getElementById('barChart').getContext('2d');
+        new Chart(barCtx, {
+            type: 'bar',
+            data: {
+                labels: ['Prod A', 'Prod B', 'Prod C', 'Prod D', 'Prod E', 'Prod F', 'Prod G', 'Prod H'],
+                datasets: [{
+                    label: 'Ingresos por Categoría ($)',
+                    data: [21500, 15500, 19000, 16800, 11800, 15900, 21800, 19900],
+                    backgroundColor: '#1e40af'
+                }]
+            },
+            options: { responsive: true, maintainAspectRatio: false }
+        });
+    </script>
+</body>
+</html>
